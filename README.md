@@ -142,14 +142,32 @@ the folder and the search URL.
 ## Tests
 
 ```sh
-bash tests/test_cookies.sh
+bash tests/run.sh                 # every test, offline, in seconds
+bash tests/run.sh tests/unit      # one folder of them
+.github/coverage.sh lib           # the same under kcov: how much of lib/ they run
+.github/test_per_fix.sh           # every fix since 4 December 2026 has a test
 ```
 
-checks offline that every script stops and asks for `cookies.txt` before it
-creates a folder or downloads anything: `wget` and `curl` are replaced by
-stand-ins that record any call. GitHub Actions checks all scripts with
-[ShellCheck](https://www.shellcheck.net/) on every push and pull request, see
-[.github/workflows/lint.yml](.github/workflows/lint.yml).
+Each test is a script of its own, `tests/**/test_*.sh`, named after what it
+checks and filed by what it tests:
+
+- `tests/unit/lib/dlib/<function>/`: `extract_links` on a saved results page
+  of dlib.si (`tests/fixtures/dlib/`), so a change of the site shows up as a
+  failing test; `download` with an error page, with numbered result pages,
+  without cookies and with an unknown format; `fetch_files` and `report`.
+- `tests/integration/`: a whole `download` with a stand-in `wget` that serves
+  the saved page and small files, including a web page sent instead of a PDF;
+  and every periodical's script stopping to ask for `cookies.txt` before it
+  creates a folder or downloads anything.
+- `tests/unit/github/`: the check of a test per fix.
+
+Nothing goes online: `wget` and `curl` are stand-ins that record their calls
+(`tests/helpers/`). CI runs the tests, [ShellCheck](https://www.shellcheck.net/)
+on every script and test, the coverage with
+[kcov](https://github.com/SimonKagstrom/kcov), in its job summary, and the
+check of a test per fix on every push and pull request, see
+[.github/workflows/ci.yml](.github/workflows/ci.yml). `gh act` runs the same
+jobs on localhost in `aljazmc/actions-debian` (see `.actrc`).
 
 ## List of periodicals
 
