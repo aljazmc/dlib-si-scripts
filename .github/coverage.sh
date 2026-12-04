@@ -17,8 +17,10 @@ if ! command -v kcov > /dev/null; then
     exit 1
 fi
 
+# a pattern a path of the scripts has to contain: a folder ends with /
 include=
 for path in "$@"; do
+    [ -d "$path" ] && path=${path%/}/
     include+="${include:+,}$PWD/$path"
 done
 
@@ -29,12 +31,12 @@ count=0
 while IFS= read -r test; do
     count=$((count + 1))
     # kcov runs the test itself, as a bash script, so it has to be executable
-    if ! kcov --include-path="$include" "coverage/runs/$count" "$test" > /dev/null 2>&1; then
+    if ! kcov --include-pattern="$include" "$PWD/coverage/runs/$count" "$test" > /dev/null 2>&1; then
         echo "FAIL: $test" >&2
         status=1
     fi
 done < <(find tests -name 'test_*.sh' -type f | sort)
-kcov --merge coverage/merged coverage/runs/* > /dev/null
+kcov --merge "$PWD/coverage/merged" "$PWD"/coverage/runs/* > /dev/null
 
 python3 - "$PWD" coverage/merged/kcov-merged/coverage.json <<'PYTHON' | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
 import json, sys
