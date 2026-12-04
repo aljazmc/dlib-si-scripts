@@ -6,5 +6,6 @@
 !.github/*.sh
 !.github/workflows/
 !.github/workflows/*.yml
+!.github/dependabot.yml
 
 cookies.txt
