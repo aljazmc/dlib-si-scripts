@@ -17,7 +17,7 @@ download() {
 
   if [ ! -f "cookies.txt" ]; then
     echo "Please extract the 'cookies.txt' from www.dlib.si with the appropriate plugin for your web browser. Save 'cookies.txt' in the same directory as $(basename "$0")"
-    exit
+    exit 1
   fi
 
   if [ "$pages" -gt 1 ]; then
@@ -38,7 +38,7 @@ download() {
     echo ""
     echo "There were some problems with downloading files from dlib.si. Please, try again after a few moments."
     rm htmldump
-    exit
+    exit 1
   fi
 
   case $second in
@@ -54,7 +54,7 @@ download() {
 
   ######################## find and remove wrong downloads ####################
 
-  find . -type f -exec grep -q 'DOCTYPE html' '{}' \; -delete;
+  remove_web_pages
   find . -type f -empty -delete
 
   ################################# report ####################################
@@ -87,7 +87,7 @@ extract_links() {
 
   if [ ! -s "${prefix}list" ]; then
     echo "${extension^^} download links weren't extracted successfully. Exiting..."
-    exit
+    exit 1
   fi
 
 }
@@ -138,5 +138,21 @@ report() {
 
   expected=$(wc -l < "${prefix}list")
   echo "$(( expected - $(find "$kind"* -maxdepth 1 -name "$kind*" | wc -l) )) ${prefix}s are missing."
+
+}
+
+# remove_web_pages
+#
+# dlib.si answers a file it won't give with a web page instead. Removes every
+# file that starts as one, with a doctype or an <html> tag in any case, so the
+# next run fetches it again; a PDF that merely mentions HTML stays.
+remove_web_pages() {
+
+  local file
+  while IFS= read -r -d '' file; do
+    if head -c 512 "$file" | tr -d '\0' | grep -qi -e '<!doctype html' -e '<html'; then
+      rm -f "$file"
+    fi
+  done < <(find . -type f -print0)
 
 }
