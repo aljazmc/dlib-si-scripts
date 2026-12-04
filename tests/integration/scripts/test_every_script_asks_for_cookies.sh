@@ -4,9 +4,9 @@
 # creates a folder or downloads anything. Runs offline: wget and curl are
 # replaced by stand-ins that record any call.
 #
-# Run from anywhere: bash tests/test_cookies.sh
+# Run from anywhere: bash tests/integration/scripts/test_every_script_asks_for_cookies.sh
 
-repo=$(cd "$(dirname "$0")/.." && pwd) || exit 1
+repo=$(cd "$(dirname "$0")/../../.." && pwd) || exit 1
 tmp=$(mktemp -d) || exit 1
 trap 'rm -rf "$tmp"' EXIT
 

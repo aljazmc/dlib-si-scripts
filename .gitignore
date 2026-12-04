@@ -1,6 +1,9 @@
 */*
 !lib/*.sh
 !tests/*.sh
+# the tests, nested by what they test, with their fixtures and helpers
+!tests/*/
+!.github/*.sh
 !.github/workflows/
 !.github/workflows/*.yml
 
