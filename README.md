@@ -9,7 +9,7 @@
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-fe5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org/)
 
 Whole periodicals from the Digital Library of Slovenia ([dlib.si](https://www.dlib.si)),
-one command each. A short script per periodical downloads every issue the
+one command each. A script per periodical downloads every issue the
 library lists, as PDF and plain text, into a folder named after it: 156
 periodicals of Slovenian history, science and culture, from *1551* to
 *Zgodovinski časopis*.
@@ -23,9 +23,9 @@ periodicals of Slovenian history, science and culture, from *1551* to
   `.pdf` and Sibelius `.sib` scores.
 - **155 periodicals**, from scientific journals to historical newspapers
   such as *Slovenski Narod*, the largest with 232 pages of search results.
-- **One shared library.** Every script is a few lines over `lib/dlib.sh`, so
-  adding a periodical means copying a script and changing its folder and
-  search URL.
+- **Self-contained scripts.** Every script works on its own: copy the one file
+  anywhere, put `cookies.txt` next to it and run it there. Adding a periodical
+  means copying a script and changing its folder and search URL.
 - **Safe without cookies.** Without `cookies.txt`, every script stops before
   it creates a folder or downloads anything.
 
@@ -45,7 +45,7 @@ collection of the periodical into it, in both `.pdf` and `.txt` format.
 
 | Requirement | Notes |
 | --- | --- |
-| `cookies.txt` | the cookies of a browser session on dlib.si, in the root of the repository (see [Manual cookies](#manual-cookies)) |
+| `cookies.txt` | the cookies of a browser session on dlib.si, in the folder you run the script from (see [Manual cookies](#manual-cookies)) |
 | Bash and GNU tools | `awk`, `cat`, `chmod`, `comm`, `find`, `grep`, `mkdir`, `paste`, `rm`, `sed`, `sort`, `tr`, `wc` |
 | wget | downloads the issues with the session's cookies |
 
@@ -66,16 +66,15 @@ downloads anything.
    dlib.si account, log in first.
 3. While the dlib.si tab is open, click the extension and export the cookies
    **for the current site only** (not all cookies of the browser).
-4. Save the file as `cookies.txt` in the root of this repository, next to the
-   `.sh` scripts.
+4. Save the file as `cookies.txt` next to the script you run: in the root of
+   this repository, or wherever you copied the script.
 
 ### By hand, from the browser's developer tools
 
 1. Open [https://www.dlib.si](https://www.dlib.si) and browse it for a moment.
 2. Press `F12`, open *Storage* (Firefox) or *Application* (Chrome/Chromium)
    and select *Cookies* → `https://www.dlib.si`.
-3. Create `cookies.txt` in the root of this repository. The first line must
-   be:
+3. Create `cookies.txt` next to the script you run. The first line must be:
 
    ```
    # Netscape HTTP Cookie File
@@ -105,25 +104,21 @@ downloads anything.
 
 ### Check and refresh
 
-Run the scripts from the root of the repository (`./Analiza.sh`), since they
-look for `./cookies.txt` there. If downloads fail or come back as error pages,
-the cookies have most likely expired: export a fresh `cookies.txt` and run the
-script again.
+Run a script from the folder it is in (`./Analiza.sh`), since it looks for
+`./cookies.txt` and creates its folder where you run it. If downloads fail or
+come back as error pages, the cookies have most likely expired: export a fresh
+`cookies.txt` and run the script again.
 
 `cookies.txt` holds your session, so do not share it. It is listed in
 `.gitignore` and will not be committed.
 
 ## How it works
 
-Every periodical has a short script, such as `Analiza.sh`, that calls the
-shared body in `lib/dlib.sh`:
+Every periodical has a script of its own, such as `Analiza.sh`, that holds
+everything it needs: the same functions in every script, and at the end the
+one call that differs:
 
 ```sh
-#!/bin/bash
-
-# shellcheck source=lib/dlib.sh
-source "$(dirname "$0")/lib/dlib.sh"
-
 download "Analiza" \
   "https://www.dlib.si/results/?=&query=...&pageSize=100"
 ```
@@ -137,37 +132,8 @@ issue the dlib.si search lists into `<folder>/`:
   PDFs, `SIBELIUS` downloads `.sib` scores instead.
 
 To add a periodical, copy a script, name it after the periodical and change
-the folder and the search URL.
-
-## Tests
-
-```sh
-bash tests/run.sh                 # every test, offline, in seconds
-bash tests/run.sh tests/unit      # one folder of them
-.github/coverage.sh lib           # the same under kcov: how much of lib/ they run
-.github/test_per_fix.sh           # every fix since 4 December 2026 has a test
-```
-
-Each test is a script of its own, `tests/**/test_*.sh`, named after what it
-checks and filed by what it tests:
-
-- `tests/unit/lib/dlib/<function>/`: `extract_links` on a saved results page
-  of dlib.si (`tests/fixtures/dlib/`), so a change of the site shows up as a
-  failing test; `download` with an error page, with numbered result pages,
-  without cookies and with an unknown format; `fetch_files` and `report`.
-- `tests/integration/`: a whole `download` with a stand-in `wget` that serves
-  the saved page and small files, including a web page sent instead of a PDF;
-  and every periodical's script stopping to ask for `cookies.txt` before it
-  creates a folder or downloads anything.
-- `tests/unit/github/`: the check of a test per fix.
-
-Nothing goes online: `wget` and `curl` are stand-ins that record their calls
-(`tests/helpers/`). CI runs the tests, [ShellCheck](https://www.shellcheck.net/)
-on every script and test, the coverage with
-[kcov](https://github.com/SimonKagstrom/kcov), in its job summary, and the
-check of a test per fix on every push and pull request, see
-[.github/workflows/ci.yml](.github/workflows/ci.yml). `gh act` runs the same
-jobs on localhost in `aljazmc/actions-debian` (see `.actrc`).
+the folder and the search URL at its end, and the name in its header. A change
+to the functions has to be made in every script.
 
 ## List of periodicals
 
