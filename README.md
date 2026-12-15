@@ -1,9 +1,19 @@
 # dlib-si-scripts
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Bash](https://img.shields.io/badge/Bash-and%20wget-4eaa25?logo=gnubash&logoColor=white)](https://www.gnu.org/software/bash/)
-[![Periodicals](https://img.shields.io/badge/periodicals-156-0a7bbb)](#periodicals)
-[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-fe5196?logo=conventionalcommits&logoColor=white)](CONTRIBUTING.md#commits)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Bash: + GNU wget](https://img.shields.io/badge/Bash-%2B%20GNU%20wget-4eaa25?logo=gnubash&logoColor=white)](#requirements)
+[![source: dLib.si, Digital Library of Slovenia](https://img.shields.io/badge/source-dLib.si%2C%20Digital%20Library%20of%20Slovenia-c8102e)](https://www.dlib.si)
+[![periodicals: newspapers · magazines · journals](https://img.shields.io/badge/periodicals-newspapers%20%C2%B7%20magazines%20%C2%B7%20journals-8a5a00)](#periodicals)
+[![design: one standalone script per periodical](https://img.shields.io/badge/design-one%20standalone%20script%20per%20periodical-555555)](#usage)
+[![downloads: PDF + plain text, or Sibelius scores](https://img.shields.io/badge/downloads-PDF%20%2B%20plain%20text%2C%20or%20Sibelius%20scores-0a7bbb)](#usage)
+[![auth: your cookies.txt (Netscape format)](https://img.shields.io/badge/auth-your%20cookies.txt%20%28Netscape%20format%29-d97706)](#manual-cookies)
+[![polite: waits 5–7 s between requests](https://img.shields.io/badge/polite-waits%205%E2%80%937%20s%20between%20requests-555555)](#usage)
+[![language: Slovenian content](https://img.shields.io/badge/language-Slovenian%20content-005ce6)](#periodicals)
+[![run: ./<Periodical>.sh](https://img.shields.io/badge/run-.%2F%3CPeriodical%3E.sh-333333?logo=gnubash&logoColor=white)](#usage)
+[![platform: GNU/Linux](https://img.shields.io/badge/platform-GNU%2FLinux-fcc624?logo=linux&logoColor=white)](#requirements)
+[![lint: ShellCheck](https://img.shields.io/badge/lint-ShellCheck-4b5563)](CONTRIBUTING.md)
+[![Conventional Commits: 1.0.0](https://img.shields.io/badge/Conventional%20Commits-1.0.0-fe5196?logo=conventionalcommits&logoColor=white)](CONTRIBUTING.md#commits)
+[![Last commit](https://img.shields.io/github/last-commit/aljazmc/dlib-si-scripts?logo=github&logoColor=white)](https://github.com/aljazmc/dlib-si-scripts/commits/main)
 
 **Whole periodicals from the [Digital Library of Slovenia](https://www.dlib.si),
 one command each.** There is a script for each of 156 newspapers, magazines and
